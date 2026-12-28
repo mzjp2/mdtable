@@ -180,8 +180,8 @@ def _read_csv(
         header = next(csv_reader)
         num_cols = len(header)
         for num in range(num_cols):
-            csv_dict[num] = [header[num]]
+            csv_dict[num] = [header[num].replace("|", r"\|")]
         for row in csv_reader:
             for num in range(num_cols):
-                csv_dict[num].append(row[num])
+                csv_dict[num].append(row[num].replace("|", r"\|"))
     return csv_dict
