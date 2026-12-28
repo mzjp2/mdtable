@@ -97,3 +97,11 @@ def test_get_max_word_col():
 
 def test_imports():
     from mdtable import MDTable as x  # pylint: disable=unused-import
+
+
+def test_literal_pipes(tmp_path):
+    data = tmp_path / "pipes.csv"
+    data.write_text("A|B,C\nx || y,z\n")
+    result = MDTable(str(data), escapechar=None).get_table()
+    assert r"A\|B" in result
+    assert r"x \|\| y" in result
